@@ -18,26 +18,27 @@ int main() {
   while (std::getline(input, id_num)) {
     ++freqMap[id_num];
   }
-
-  std::vector<std::pair<int, std::string>> heapPairs;
+  
+  using Item = std::pair<int, std::string>;
+  std::vector<Item> heapPairs;
   heapPairs.reserve(freqMap.size());
   for (const auto& [key, val] : freqMap) {
     heapPairs.emplace_back(val, key);
   }
 
-  std::priority_queue<std::pair<int, std::string>> maxHeap{
-    heapPairs.begin(), heapPairs.end()
+  std::priority_queue<Item, std::vector<Item>, std::greater<Item>> minHeap{
+    std::greater<Item>(), std::move(heapPairs)
   };
 
   int product{1};
   for (int i{}; i < 3; ++i) {
-    auto [val, key] = maxHeap.top();
-    maxHeap.pop();
+    auto [val, key] = minHeap.top();
+    minHeap.pop();
     std::cout << key << " appeared " << val << " times.\n";
     product *= std::stoi(key);
   }
   
-  std::cout << "The product of the most frequent IDs is " << product << '\n';
+  std::cout << "The product of the three least frequent IDs is " << product << '\n';
   return 0;
 }
 
